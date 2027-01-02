@@ -1,0 +1,199 @@
+{
+    "aliases": [],
+    "build_system": "CMakePackage",
+    "conflicts": [
+        {
+            "description": "nep: NEP 4.2.0 requires libgeotiff headers under include/geotiff/, which Spack does not provide",
+            "name": "+geotiff",
+            "spec": "@4.2.0"
+        },
+        {
+            "description": "nep: NEP 4.2.0 shipped the experimental NEXTCDF-4 backend under different option and library names; use nep@4.3.0: for nxCDF",
+            "name": "+nxcdf",
+            "spec": "@:4.2.0"
+        },
+        {
+            "description": "nep: +remoterefs requires +nxcdf",
+            "name": "+remoterefs",
+            "spec": "~nxcdf"
+        }
+    ],
+    "dependencies": [
+        {
+            "description": "The NVIDIA HPC SDK is a comprehensive suite of compilers, libraries and\ntools essential to maximizing developer productivity and the performance\nand portability of HPC applications. The NVIDIA HPC SDK C, C++, and\nFortran compilers support GPU acceleration of HPC modeling and\nsimulation applications with standard C++ and Fortran, OpenACC\ndirectives, and CUDA. GPU-accelerated math libraries maximize\nperformance on common HPC algorithms, and optimized communications\nlibraries enable standards-based multi-GPU and scalable systems\nprogramming. Performance profiling and debugging tools simplify porting\nand optimization of HPC applications.",
+            "name": "c"
+        },
+        {
+            "description": "CFITSIO is a library of C and Fortran subroutines for reading and\nwriting data files in FITS (Flexible Image Transport System) data\nformat.",
+            "name": "cfitsio"
+        },
+        {
+            "description": "A cross-platform, open-source build system. CMake is a family of tools\ndesigned to build, test and package software.",
+            "name": "cmake"
+        },
+        {
+            "description": "Doxygen is the de facto standard tool for generating documentation from\nannotated C++ sources, but it also supports other popular programming\nlanguages such as C, Objective-C, C#, PHP, Java, Python, IDL (Corba,\nMicrosoft, and UNO/OpenOffice flavors), Fortran, and to some extent D.\nDoxygen also supports the hardware description language VHDL.",
+            "name": "doxygen"
+        },
+        {
+            "description": "The NVIDIA HPC SDK is a comprehensive suite of compilers, libraries and\ntools essential to maximizing developer productivity and the performance\nand portability of HPC applications. The NVIDIA HPC SDK C, C++, and\nFortran compilers support GPU acceleration of HPC modeling and\nsimulation applications with standard C++ and Fortran, OpenACC\ndirectives, and CUDA. GPU-accelerated math libraries maximize\nperformance on common HPC algorithms, and optimized communications\nlibraries enable standards-based multi-GPU and scalable systems\nprogramming. Performance profiling and debugging tools simplify porting\nand optimization of HPC applications.",
+            "name": "fortran"
+        },
+        {
+            "description": "This library contains C decoder/encoder routines for GRIB edition 2.\nThis is part of NOAA's NCEPLIBS project.",
+            "name": "g2c"
+        },
+        {
+            "description": "GNU Make is a tool which controls the generation of executables and\nother non-source files of a program from the program's source files.",
+            "name": "gmake"
+        },
+        {
+            "description": "HDF5 is a data model, library, and file format for storing and managing\ndata. It supports an unlimited variety of datatypes, and is designed for\nflexible and efficient I/O and for high volume and complex data.",
+            "name": "hdf5"
+        },
+        {
+            "description": "GeoTIFF represents an effort by over 160 different remote sensing, GIS,\ncartographic, and surveying related companies and organizations to\nestablish a TIFF based interchange format for georeferenced raster\nimagery.",
+            "name": "libgeotiff"
+        },
+        {
+            "description": "LibTIFF - Tag Image File Format (TIFF) Library and Utilities.",
+            "name": "libtiff"
+        },
+        {
+            "description": "Libxml2 is the XML C parser and toolkit developed for the Gnome project\n(but usable outside of the Gnome platform), it is free software\navailable under the MIT License.",
+            "name": "libxml2"
+        },
+        {
+            "description": "WI4MPI: Wrapper Interface For MPI performing a light translation between\nMPI constants and MPI objects from an MPI implementation to another one",
+            "name": "mpi"
+        },
+        {
+            "description": "NetCDF (network Common Data Form) is a set of software libraries and\nmachine-independent data formats that support the creation, access, and\nsharing of array-oriented scientific data. This is the C distribution.",
+            "name": "netcdf-c"
+        },
+        {
+            "description": "NetCDF (network Common Data Form) is a set of software libraries and\nmachine-independent data formats that support the creation, access, and\nsharing of array-oriented scientific data. This is the Fortran\ndistribution.",
+            "name": "netcdf-fortran"
+        },
+        {
+            "description": "Ninja is a small build system with a focus on speed. It differs from\nother build systems in two major respects: it is designed to have its\ninput files generated by a higher-level build system, and it is designed\nto run builds as fast as possible.",
+            "name": "ninja"
+        },
+        {
+            "description": "pkgconf is a program which helps to configure compiler and linker flags\nfor development frameworks. It is similar to pkg-config from\nfreedesktop.org, providing additional functionality while also\nmaintaining compatibility.",
+            "name": "pkgconfig"
+        }
+    ],
+    "dependent_to": [],
+    "description": "NEP (NetCDF Expansion Pack) provides format readers and the nxCDF\nbackend through the NetCDF User Defined Format API. Compression filters\nare provided separately by nep-compress.\n",
+    "homepage": "https://github.com/Intelligent-Data-Design-Inc/NEP",
+    "latest_version": "4.3.0",
+    "maintainers": [
+        "edhartnett"
+    ],
+    "name": "nep",
+    "patches": [],
+    "resources": [],
+    "variants": [
+        {
+            "default": false,
+            "description": "Build performance benchmark programs",
+            "name": "benchmarks"
+        },
+        {
+            "default": "cmake",
+            "description": "Build systems supported by the package",
+            "name": "build_system"
+        },
+        {
+            "default": "Release",
+            "description": "CMake build type",
+            "name": "build_type"
+        },
+        {
+            "default": true,
+            "description": "Build documentation with Doxygen",
+            "name": "docs"
+        },
+        {
+            "default": false,
+            "description": "Build example programs",
+            "name": "examples"
+        },
+        {
+            "default": false,
+            "description": "Enable FITS reader support via CFITSIO",
+            "name": "fits"
+        },
+        {
+            "default": true,
+            "description": "Build Fortran bindings and format reader tests",
+            "name": "fortran"
+        },
+        {
+            "default": "make",
+            "description": "the build system generator to use",
+            "name": "generator"
+        },
+        {
+            "default": false,
+            "description": "Enable GeoTIFF reader support via libgeotiff",
+            "name": "geotiff"
+        },
+        {
+            "default": false,
+            "description": "Enable GRIB2 reader support via NCEPLIBS-g2c",
+            "name": "grib2"
+        },
+        {
+            "default": false,
+            "description": "CMake interprocedural optimization",
+            "name": "ipo"
+        },
+        {
+            "default": false,
+            "description": "Enable PDBx/mmCIF reader support (no external library required)",
+            "name": "mmcif"
+        },
+        {
+            "default": false,
+            "description": "Enable the nxCDF UDF backend",
+            "name": "nxcdf"
+        },
+        {
+            "default": false,
+            "description": "Enable parallel I/O tests (requires MPI-enabled HDF5 and netcdf-c)",
+            "name": "parallel"
+        },
+        {
+            "default": true,
+            "description": "Enable legacy PDB reader support (no external library required)",
+            "name": "pdb"
+        },
+        {
+            "default": false,
+            "description": "Enable PDS4 reader support via libxml2",
+            "name": "pds4"
+        },
+        {
+            "default": false,
+            "description": "Enable remote (DAP/NCZarr URL) reference resolution",
+            "name": "remoterefs"
+        }
+    ],
+    "versions": [
+        {
+            "branch": "main",
+            "name": "main"
+        },
+        {
+            "name": "4.3.0",
+            "sha256": "ce2853e9d9c16718e32e31f682a11e41e92af2582aa9c1b6cc09955ec0cc0335"
+        },
+        {
+            "name": "4.2.0",
+            "sha256": "18656ce4f7095f3e52234645224144d2558ff001a7444fcc9b6ed7b7e718eccd"
+        }
+    ],
+    "versions_deprecated": []
+}
